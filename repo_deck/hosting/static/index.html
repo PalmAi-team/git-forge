@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>REPO-DECK</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">REPO-DECK<span>.</span></a>
+      <div id="account-status" class="account-status">Public repositories</div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <p class="eyebrow">YOUR CODE, YOUR SERVER</p>
+        <h1>Build together.<br><span>Host it yourself.</span></h1>
+        <p class="lede">Create repositories, share public code, and push or clone with Git.</p>
+      </section>
+
+      <section id="auth-panel" class="panel auth-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ACCOUNT</p>
+            <h2 id="auth-title">Sign in</h2>
+          </div>
+          <div class="mode-switch">
+            <button id="login-mode" class="mode active" type="button">Sign in</button>
+            <button id="register-mode" class="mode" type="button">Create account</button>
+          </div>
+        </div>
+        <form id="auth-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" minlength="3" maxlength="39" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="256" required>
+          <button id="auth-submit" class="button primary" type="submit">Sign in</button>
+        </form>
+        <p id="auth-message" class="message" role="status"></p>
+      </section>
+
+      <section id="account-panel" class="panel account-panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SIGNED IN</p>
+            <h2 id="signed-in-user"></h2>
+          </div>
+          <button id="logout" class="button subtle" type="button">Sign out</button>
+        </div>
+        <form id="repo-form" class="repo-form">
+          <div class="form-title">
+            <h3>Create a repository</h3>
+            <p>New repositories are private by default.</p>
+          </div>
+          <label for="repo-name">Repository name</label>
+          <input id="repo-name" name="name" maxlength="100" pattern="[A-Za-z0-9][A-Za-z0-9._-]*" placeholder="project-name" required>
+          <label for="repo-description">Description <span class="optional">(optional)</span></label>
+          <input id="repo-description" name="description" maxlength="500" placeholder="What are you building?">
+          <label for="repo-visibility">Visibility</label>
+          <select id="repo-visibility" name="visibility">
+            <option value="private">Private</option>
+            <option value="public">Public</option>
+          </select>
+          <button class="button primary" type="submit">Create repository</button>
+        </form>
+        <p id="repo-message" class="message" role="status"></p>
+      </section>
+
+      <section class="repositories-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPLORE</p>
+            <h2>Repositories</h2>
+          </div>
+          <span id="repo-count" class="count"></span>
+        </div>
+        <div id="repo-list" class="repo-list" aria-live="polite">
+          <p class="empty-state">Loading repositories…</p>
+        </div>
+      </section>
+
+      <footer>
+        Git access uses your account token as the Git password. Keep it private.
+      </footer>
+    </main>
+  </body>
+</html>

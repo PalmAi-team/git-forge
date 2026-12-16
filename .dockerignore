@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+data
+.repo-deck
+.env*
+**/.env*
+node_modules
+**/node_modules
+frontend/dist
+tests

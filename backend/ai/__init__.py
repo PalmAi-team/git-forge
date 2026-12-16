@@ -1,0 +1,1 @@
+"""DeckPilot AI coding assistant."""

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="DeckPilot open-source AI coding assistant">
+    <title>DeckPilot · REPO-DECK</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./">REPO-DECK<span>.</span></a>
+        <div id="health" class="health" role="status">Checking AI provider…</div>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">OPEN-SOURCE CODING ASSISTANT</p>
+        <h1>Meet <span>DeckPilot.</span></h1>
+        <p>Stream code explanations, debugging help, generation, and commit messages from your configured model.</p>
+      </section>
+
+      <section class="card auth-card">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">REPO-DECK ACCOUNT</p>
+            <h2>Sign in</h2>
+          </div>
+          <span id="account" class="muted">Not signed in</span>
+        </div>
+        <form id="auth-form" class="auth-form">
+          <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="39"></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256"></label>
+          <button class="button secondary" type="submit">Sign in</button>
+        </form>
+        <p id="auth-message" class="message" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <form id="chat-form">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">REPOSITORY CONTEXT</p>
+              <h2>Ask DeckPilot</h2>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label>Owner<input name="owner" autocomplete="off" placeholder="your-username" required></label>
+            <label>Repository<input name="repository" autocomplete="off" placeholder="project-name" required></label>
+            <label>Mode
+              <select name="mode">
+                <option value="explain">Explain selected code</option>
+                <option value="fix">Diagnose and fix</option>
+                <option value="generate">Generate code or tests</option>
+                <option value="commit-msg">Conventional commit message</option>
+              </select>
+            </label>
+            <label>Active file path<input name="active_file" placeholder="src/module.py"></label>
+            <label>Selection start line<input name="selection_start" type="number" min="1" placeholder="Optional"></label>
+            <label>Selection end line<input name="selection_end" type="number" min="1" placeholder="Optional"></label>
+          </div>
+          <label>Your request<textarea name="instruction" rows="4" placeholder="What should DeckPilot explain, diagnose, or generate?"></textarea></label>
+          <label>Traceback <span class="muted">(used in fix mode)</span><textarea name="traceback" rows="3" placeholder="Paste an error or traceback"></textarea></label>
+          <label>Staged diff <span class="muted">(optional; used if the server workspace has no staged changes)</span><textarea name="staged_diff" rows="4" placeholder="Paste `git diff --cached` for commit-msg mode"></textarea></label>
+          <button class="button primary" type="submit">Stream response</button>
+        </form>
+      </section>
+
+      <section class="card response-card">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">LIVE RESPONSE</p>
+            <h2>Assistant output</h2>
+          </div>
+          <button id="clear" class="button secondary" type="button">Clear</button>
+        </div>
+        <pre id="output" aria-live="polite">Responses will appear here as they stream.</pre>
+        <p id="chat-message" class="message" role="status"></p>
+      </section>
+      <footer>Repository content is sent to the AI provider configured by the server administrator.</footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
