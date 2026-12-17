@@ -1,0 +1,8 @@
+tests/
+examples/
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*
+node_modules/
